@@ -16,6 +16,7 @@ return <div><h1 className="text-2xl font-bold mb-3" style={{fontFamily:'"Hiragin
 <div className="flex gap-2 overflow-x-auto pb-2">{DAYS.map(d=><button key={d.d} onClick={()=>setDay(d.d)} className={'shrink-0 rounded-2xl px-3 py-2 text-center '+(day===d.d?'btn':'card')} style={{marginBottom:0}}>
 <div className="font-bold">{md(d.d)}({wd(d.d)})</div><div className="text-xs">{d.city}</div></button>)}</div>
 <div className="flex gap-2 my-3"><button className={alt?'btn2 flex-1':'btn flex-1'} onClick={()=>setAlt(false)}>主計畫</button><button className={alt?'btn flex-1':'btn2 flex-1'} onClick={()=>setAlt(true)}>雨雪備案</button></div>
+{s.books.some(b=>b.date===day&&b.url)&&<div className="flex gap-2 flex-wrap mb-2">{s.books.filter(b=>b.date===day&&b.url).map(b=><a key={b.id} className="btn2 inline-flex items-center" href={b.url} target="_blank" rel="noreferrer">🎫 {b.name.slice(0,18)}</a>)}</div>}
 {list.length===0&&<Empty t={alt?'這天沒有備案，按下方「＋」新增':'這天還沒有行程，按下方「＋」新增'}/>}
 {list.map((e,i)=><div key={e.id} className="card" style={{opacity:e.done?.55:1}}>
 <div className="flex justify-between"><b className="pri">{e.time}</b><span className="sub">{CAT[e.cat]}</span></div>
